@@ -33,3 +33,16 @@
 .egg-button:hover .egg-shell.realistic-egg{transform:translateY(-7px) rotate(-1deg)}
 .egg-button.cracked .egg-shell.realistic-egg{animation:eggCrack .8s forwards}
 @media(max-width:600px){.egg-shell.realistic-egg{width:190px;height:250px}}
+
+
+/* Cat Hand pointer: warm ginger tabby foreleg and paw */
+.cat-hand-cursor{position:fixed;left:0;top:0;width:86px;height:112px;z-index:110;pointer-events:none;opacity:0;transform:translate(-22%,-12%) rotate(28deg);transform-origin:22% 18%;transition:opacity .12s;filter:drop-shadow(0 5px 5px #573b3150)}
+.cat-hand-cursor.visible{opacity:1}
+.cat-hand-arm{position:absolute;left:18px;top:0;width:34px;height:77px;border-radius:19px 19px 13px 13px;background:repeating-linear-gradient(108deg,#c96d2f 0 9px,#f0a45f 9px 17px,#d47a38 17px 25px);border:2px solid #a95b2c;transform:rotate(-13deg);clip-path:polygon(17% 0,84% 0,100% 100%,0 100%)}
+.cat-hand-paw{position:absolute;left:3px;top:58px;width:67px;height:49px;border-radius:48% 48% 42% 42%;background:radial-gradient(ellipse at 32% 20%,#ffd29b 0 12%,transparent 35%),linear-gradient(145deg,#f6b879,#d77b3e 75%);border:2px solid #a95b2c;box-shadow:inset -5px -5px 8px #9b4d2833}
+.cat-hand-paw i{position:absolute;top:-12px;width:17px;height:25px;border-radius:60% 60% 48% 48%;background:linear-gradient(135deg,#ffd09a,#d77b3e);border:2px solid #a95b2c}
+.cat-hand-paw i:nth-child(1){left:4px;transform:rotate(-22deg)}.cat-hand-paw i:nth-child(2){left:19px;top:-17px}.cat-hand-paw i:nth-child(3){left:36px;top:-16px}.cat-hand-paw i:nth-child(4){left:50px;top:-8px;transform:rotate(22deg)}
+.cat-hand-paw b{position:absolute;left:23px;top:20px;width:22px;height:16px;border-radius:50% 50% 45% 45%;background:#8f4a42;box-shadow:-13px -3px 0 -3px #9b5148,13px -3px 0 -3px #9b5148}
+.cat-hand-cursor.tapping{animation:catHandTap .28s ease-in-out}
+@keyframes catHandTap{0%{transform:translate(-22%,-12%) rotate(28deg) scale(1)}45%{transform:translate(-22%,-2%) rotate(12deg) scale(.9)}100%{transform:translate(-22%,-12%) rotate(28deg) scale(1)}}
+@media(max-width:600px){.cat-hand-cursor{transform:translate(-22%,-12%) scale(.82) rotate(28deg)}.cat-hand-cursor.tapping{animation:catHandTapMobile .28s ease-in-out}@keyframes catHandTapMobile{0%{transform:translate(-22%,-12%) scale(.82) rotate(28deg)}45%{transform:translate(-22%,-2%) scale(.82) rotate(12deg)}100%{transform:translate(-22%,-12%) scale(.82) rotate(28deg)}}}
