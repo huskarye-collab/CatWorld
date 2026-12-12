@@ -50,3 +50,15 @@
 /* Paw prints left behind when the visitor taps or clicks */
 .cat-paw-stamp{position:fixed;z-index:104;pointer-events:none;font-size:27px;line-height:1;transform:translate(-50%,-50%) rotate(-24deg);opacity:.78;filter:grayscale(.25) sepia(.18) drop-shadow(0 2px 2px #74505a33);animation:pawStampFade 1.5s ease-out forwards}
 @keyframes pawStampFade{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-24deg)}18%{opacity:.78;transform:translate(-50%,-50%) scale(1) rotate(-24deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92) rotate(-24deg)}}
+
+/* Refined single-tap controls and realistic paw cursor */
+.switch,.switch *{touch-action:manipulation}
+.switch{cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.switch span{pointer-events:none}
+.paw-cursor{width:58px;height:58px;display:block;font-size:initial;transform:translate(-50%,-50%) rotate(-12deg);transition:opacity .12s,transform .12s;filter:drop-shadow(0 4px 5px #51382e55)}
+.real-cat-paw{display:block;width:100%;height:100%;overflow:visible}
+.paw-cursor.paw-tap{transform:translate(-50%,-50%) scale(1.18) rotate(8deg)}
+.cat-paw-stamp{width:36px;height:36px;display:block;position:fixed;z-index:104;pointer-events:none;transform:translate(-50%,-50%) rotate(-18deg);opacity:.85;animation:pawStampFade 1.8s ease-out forwards}
+.cat-paw-stamp svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px #51382e44)}
+@media(max-width:700px){.paw-cursor{width:52px;height:52px}}
