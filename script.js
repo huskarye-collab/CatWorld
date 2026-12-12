@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s);
 const catGrid=$("#catGrid"), galleryCount=$("#galleryCount"), toast=$("#toast");
-let cats=[], shown=0, allEnabled=true, soundEnabled=true, eggOpened=false;
+let cats=[], shown=0, soundEnabled=true, eggOpened=false;
 const PAGE=24;
 function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove("show"),2200)}
 function fallbackCats(start,count){return Array.from({length:count},(_,i)=>({id:"fallback-"+(start+i),url:"https://cataas.com/cat?width=520&height=520&"+(start+i),name:["Mochi","Mittens","Coco","Pudding","Luna","Muffin","Noodle","Pebble"][(start+i)%8]}))}
@@ -18,10 +18,9 @@ function confetti(){for(let i=0;i<24;i++){const el=document.createElement("span"
 $("#eggButton").addEventListener("click",crackEgg);$("#nextSurprise").addEventListener("click",showSurprise);
 const ids=["pawToggle","catHandToggle","meowToggle","sparkleToggle","heartToggle","eggToggle"];
 function applyAll(on){
-  allEnabled=on;
   ids.forEach(id=>$("#"+id).checked=on);
-  $("#pawCursor").classList.toggle("visible",on&&$("#pawToggle").checked);
-  $("#catHandCursor").classList.toggle("visible",on&&$("#catHandToggle").checked);
+  soundEnabled=on;
+  updateCursorVisibility();
 }
 $("#allFeatures").addEventListener("change",e=>{
   applyAll(e.target.checked);
@@ -36,7 +35,7 @@ ids.forEach(id=>$("#"+id).addEventListener("change",()=>{
   updateCursorVisibility();
 }));
 const paw=$("#pawCursor"),catHand=$("#catHandCursor");let lastHeart=0;
-function featureOn(id){return allEnabled&&$("#"+id).checked}
+function featureOn(id){return $("#"+id).checked}
 function placeCursor(el,x,y){el.style.left=x+"px";el.style.top=y+"px";el.classList.add("visible")}
 function updateCursorVisibility(){
   paw.classList.toggle("visible",featureOn("pawToggle"));
@@ -47,6 +46,9 @@ function moveAt(x,y){
   if(featureOn("catHandToggle"))placeCursor(catHand,x,y);else catHand.classList.remove("visible");
 }
 document.addEventListener("pointermove",e=>moveAt(e.clientX,e.clientY),{passive:true});
+document.addEventListener("touchstart",e=>{
+  const t=e.touches&&e.touches[0];if(t)moveAt(t.clientX,t.clientY);
+},{passive:true});
 document.addEventListener("touchmove",e=>{
   const t=e.touches&&e.touches[0];if(t)moveAt(t.clientX,t.clientY);
 },{passive:true});
@@ -73,4 +75,5 @@ document.addEventListener("pointerdown",e=>{
 },{passive:true});
 function sparkle(){if(!$("#sparkleToggle").checked||!allEnabled)return;const el=document.createElement("span");el.className="sparkle";el.textContent=["✦","✧","♡"][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+"%";el.style.top=Math.random()*100+"%";el.style.fontSize=(10+Math.random()*12)+"px";$("#sparkles").append(el);setTimeout(()=>el.remove(),1400)}
 setInterval(sparkle,850);
+updateCursorVisibility();
 loadCats();
