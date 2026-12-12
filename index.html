@@ -8,6 +8,7 @@
   <title>CatWorld 🐾</title>
   <link rel="preconnect" href="https://api.thecatapi.com">
   <link rel="stylesheet" href="style.css">
+  <audio id="catMeowAudio" preload="auto"><source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Meow.ogg" type="audio/ogg"></audio>
 </head>
 <body>
   <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
@@ -49,7 +50,7 @@
     <section class="egg-section" id="egg">
       <div class="egg-copy"><div class="eyebrow">A SECRET IS HIDING HERE</div><h2>The great<br><span>Cat-Egg</span> surprise! 🥚</h2><p>There's a fluffy surprise tucked inside this giant egg. Give it a tap and see what hatches!</p><div class="egg-hint">👆 Tap the egg to crack it open</div></div>
       <button class="egg-button" id="eggButton" aria-label="Crack open the cat Easter egg">
-        <div class="egg-glow"></div><div class="egg-shell"><span class="egg-ear left"></span><span class="egg-ear right"></span><span class="egg-face">•ᴗ•</span><span class="egg-cheek c1"></span><span class="egg-cheek c2"></span><span class="egg-deco">✿</span><span class="egg-deco d2">♡</span><span class="egg-deco d3">★</span></div>
+        <div class="egg-glow"></div><div class="egg-shell"><span class="egg-ear left"></span><span class="egg-ear right"></span><span class="egg-face">•ᴗ•</span><span class="egg-cheek c1"></span><span class="egg-cheek c2"></span><span class="egg-deco">✿</span><span class="egg-deco d2">♡</span><span class="egg-deco d3">★</span><img class="egg-cat-photo" src="https://cdn2.thecatapi.com/images/MTY3ODIyMQ.jpg" alt="A real cat inside the cat-shaped Easter egg"></div>
         <span class="egg-tap">TAP ME!</span>
       </button>
       <div class="surprise-card" id="surpriseCard" hidden><div class="surprise-emoji" id="surpriseEmoji">😻</div><h3 id="surpriseTitle">You found a surprise!</h3><p id="surpriseText">A tiny bit of cat magic just for you.</p><button class="soft-btn" id="nextSurprise">Another surprise ✨</button></div>
@@ -67,8 +68,8 @@
       </div>
     </section>
   </main>
-  <footer><div class="brand">🐱 Cat<span>World</span></div><p>Made with paws, love and a sprinkle of magic. ♡</p><small>Cat photos are loaded from The Cat API when available.</small></footer>
-  <div class="paw-cursor" id="pawCursor" aria-hidden="true">🐾</div>
+  <footer><div class="brand">🐱 Cat<span>World</span></div><p>Made with paws, love and a sprinkle of magic. ♡</p><small>Cat photos are loaded from The Cat API when available. Meow recording: Dan Crosby, CC BY-SA 3.0, via Wikimedia Commons.</small></footer>
+  <div class="paw-cursor" id="pawCursor" aria-hidden="true"><span class="paw-print">🐾</span><span class="cat-hand">🐱</span></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
 </body>
