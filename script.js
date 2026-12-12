@@ -17,36 +17,60 @@ function showSurprise(){const s=surprises[Math.floor(Math.random()*surprises.len
 function confetti(){for(let i=0;i<24;i++){const el=document.createElement("span");el.className="sparkle";el.textContent=["✦","♡","✿","★"][i%4];el.style.left=(25+Math.random()*50)+"%";el.style.top=(25+Math.random()*45)+"%";el.style.fontSize=(14+Math.random()*20)+"px";$("#sparkles").append(el);setTimeout(()=>el.remove(),1400)}}
 $("#eggButton").addEventListener("click",crackEgg);$("#nextSurprise").addEventListener("click",showSurprise);
 const ids=["pawToggle","catHandToggle","meowToggle","sparkleToggle","heartToggle","eggToggle"];
-function applyAll(on){allEnabled=on;ids.forEach(id=>$("#"+id).checked=on);$("#pawCursor").classList.toggle("visible",on&&$("#pawToggle").checked);$("#catHandCursor").classList.toggle("visible",on&&$("#catHandToggle").checked)}
-$("#allFeatures").addEventListener("change",e=>{applyAll(e.target.checked);notify(e.target.checked?"All cat magic enabled!":"All cat magic paused.")});
-ids.forEach(id=>$("#"+id).addEventListener("change",()=>{const every=ids.every(x=>$("#"+x).checked);$("#allFeatures").checked=every;allEnabled=every;$("#pawCursor").classList.toggle("visible",$("#pawToggle").checked&&allEnabled);$("#catHandCursor").classList.toggle("visible",$("#catHandToggle").checked&&allEnabled);if(id==="meowToggle")soundEnabled=$("#meowToggle").checked}));
-const paw=$("#pawCursor"),catHand=$("#catHandCursor");let lastHeart=0;
-function pointerMove(e){
-  if($( "#pawToggle").checked&&allEnabled){paw.style.left=e.clientX+"px";paw.style.top=e.clientY+"px";paw.classList.add("visible")}else paw.classList.remove("visible");
-  if($("#catHandToggle").checked&&allEnabled){catHand.style.left=e.clientX+"px";catHand.style.top=e.clientY+"px";catHand.classList.add("visible")}else catHand.classList.remove("visible");
+function applyAll(on){
+  allEnabled=on;
+  ids.forEach(id=>$("#"+id).checked=on);
+  $("#pawCursor").classList.toggle("visible",on&&$("#pawToggle").checked);
+  $("#catHandCursor").classList.toggle("visible",on&&$("#catHandToggle").checked);
 }
-document.addEventListener("pointermove",pointerMove,{passive:true});
+$("#allFeatures").addEventListener("change",e=>{
+  applyAll(e.target.checked);
+  notify(e.target.checked?"All cat magic enabled!":"All cat magic paused.");
+});
+ids.forEach(id=>$("#"+id).addEventListener("change",()=>{
+  const every=ids.every(x=>$("#"+x).checked);
+  $("#allFeatures").checked=every;
+  // Individual switches control only their own feature; one disabled feature
+  // must not turn off the others.
+  if(id==="meowToggle")soundEnabled=$("#meowToggle").checked;
+  updateCursorVisibility();
+}));
+const paw=$("#pawCursor"),catHand=$("#catHandCursor");let lastHeart=0;
+function featureOn(id){return allEnabled&&$("#"+id).checked}
+function placeCursor(el,x,y){el.style.left=x+"px";el.style.top=y+"px";el.classList.add("visible")}
+function updateCursorVisibility(){
+  paw.classList.toggle("visible",featureOn("pawToggle"));
+  catHand.classList.toggle("visible",featureOn("catHandToggle"));
+}
+function moveAt(x,y){
+  if(featureOn("pawToggle"))placeCursor(paw,x,y);else paw.classList.remove("visible");
+  if(featureOn("catHandToggle"))placeCursor(catHand,x,y);else catHand.classList.remove("visible");
+}
+document.addEventListener("pointermove",e=>moveAt(e.clientX,e.clientY),{passive:true});
+document.addEventListener("touchmove",e=>{
+  const t=e.touches&&e.touches[0];if(t)moveAt(t.clientX,t.clientY);
+},{passive:true});
 document.addEventListener("pointerdown",e=>{
-  paw.style.left=e.clientX+"px";paw.style.top=e.clientY+"px";
-  catHand.style.left=e.clientX+"px";catHand.style.top=e.clientY+"px";
-  if($("#catHandToggle").checked&&allEnabled){
-    catHand.classList.add("visible","tapping");
+  moveAt(e.clientX,e.clientY);
+  if(featureOn("catHandToggle")){
+    catHand.classList.add("tapping");
     setTimeout(()=>catHand.classList.remove("tapping"),320);
   }
-  if($("#pawToggle").checked&&allEnabled){
-    paw.classList.add("visible","paw-tap");
+  if(featureOn("pawToggle")){
+    paw.classList.add("paw-tap");
     const stamp=document.createElement("span");
-    stamp.className="cat-paw-stamp";stamp.textContent="🐾";
+    stamp.className="cat-paw-stamp";
+    stamp.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#b98269" stroke="#754d40" stroke-width="3"><ellipse cx="50" cy="66" rx="25" ry="20"/><ellipse cx="20" cy="38" rx="10" ry="14" transform="rotate(-22 20 38)"/><ellipse cx="40" cy="23" rx="10" ry="14" transform="rotate(-8 40 23)"/><ellipse cx="62" cy="23" rx="10" ry="14" transform="rotate(8 62 23)"/><ellipse cx="81" cy="39" rx="10" ry="14" transform="rotate(22 81 39)"/></g></svg>';
     stamp.style.left=e.clientX+"px";stamp.style.top=e.clientY+"px";
-    document.body.append(stamp);setTimeout(()=>stamp.remove(),1500);
+    document.body.append(stamp);setTimeout(()=>stamp.remove(),1800);
     setTimeout(()=>paw.classList.remove("paw-tap"),360);
   }
-  if($("#heartToggle").checked&&allEnabled&&Date.now()-lastHeart>160){
+  if(featureOn("heartToggle")&&Date.now()-lastHeart>160){
     lastHeart=Date.now();const h=document.createElement("span");h.className="heart-pop";
     h.textContent=["💗","♡","✨"][Math.floor(Math.random()*3)];
     h.style.left=e.clientX+"px";h.style.top=e.clientY+"px";document.body.append(h);setTimeout(()=>h.remove(),950);
   }
-});
+},{passive:true});
 function sparkle(){if(!$("#sparkleToggle").checked||!allEnabled)return;const el=document.createElement("span");el.className="sparkle";el.textContent=["✦","✧","♡"][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+"%";el.style.top=Math.random()*100+"%";el.style.fontSize=(10+Math.random()*12)+"px";$("#sparkles").append(el);setTimeout(()=>el.remove(),1400)}
 setInterval(sparkle,850);
 loadCats();
