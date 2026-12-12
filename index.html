@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff0f6">
+  <meta name="description" content="CatWorld — a playful world of cats, paws, surprises and Easter magic.">
+  <title>CatWorld 🐾</title>
+  <link rel="preconnect" href="https://api.thecatapi.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CatWorld home"><span class="brand-icon">🐱</span> Cat<span>World</span></a>
+    <nav><a href="#gallery">Cat gallery</a><a href="#egg">Easter surprise</a><a href="#settings">Settings</a></nav>
+    <button class="round-btn" id="soundTop" aria-label="Toggle meow sound" title="Meow sound">🔊</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">A LITTLE PAW-SOME PLACE</div>
+        <h1>Welcome to<br><span>CatWorld!</span> 🐾</h1>
+        <p>A happy little corner of the internet filled with fluffy faces, tiny surprises and a whole lot of meow-gic.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#gallery">Explore cats <span>→</span></a><button class="soft-btn" id="heroMeow">Make a meow ♡</button></div>
+        <div class="mini-note">✨ 100+ cats waiting to say hello</div>
+      </div>
+      <div class="hero-art">
+        <div class="blob"></div>
+        <div class="hero-sticker">♡</div>
+        <img src="https://cdn2.thecatapi.com/images/MTY3ODIyMQ.jpg" alt="Cute cat looking at the camera" onerror="this.src='https://cataas.com/cat?width=650&height=650'">
+        <div class="floating-tag tag-one">meow! 🐾</div><div class="floating-tag tag-two">so fluffy</div>
+      </div>
+    </section>
+
+    <section class="feature-strip">
+      <div><span>🐾</span><strong>Paw magic</strong><small>Your own paw pointer</small></div>
+      <div><span>🥚</span><strong>Secret surprises</strong><small>Crack the giant egg</small></div>
+      <div><span>😻</span><strong>Cat gallery</strong><small>100+ fluffy friends</small></div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-heading"><div><div class="eyebrow">THE FLUFF PARADE</div><h2>Meet the cats <span>😻</span></h2><p>Every cat has a little bit of magic.</p></div><button class="soft-btn" id="refreshCats">↻ More cats</button></div>
+      <div class="gallery-tools"><label class="search-box">🔎 <input id="catSearch" type="search" placeholder="Find a fluffy friend..."></label><span id="galleryCount">Loading cats…</span></div>
+      <div class="cat-grid" id="catGrid" aria-live="polite"></div>
+      <div class="gallery-footer"><button class="primary-btn" id="loadMore">Show more cats <span>↓</span></button></div>
+    </section>
+
+    <section class="egg-section" id="egg">
+      <div class="egg-copy"><div class="eyebrow">A SECRET IS HIDING HERE</div><h2>The great<br><span>Cat-Egg</span> surprise! 🥚</h2><p>There's a fluffy surprise tucked inside this giant egg. Give it a tap and see what hatches!</p><div class="egg-hint">👆 Tap the egg to crack it open</div></div>
+      <button class="egg-button" id="eggButton" aria-label="Crack open the cat Easter egg">
+        <div class="egg-glow"></div><div class="egg-shell"><span class="egg-ear left"></span><span class="egg-ear right"></span><span class="egg-face">•ᴗ•</span><span class="egg-cheek c1"></span><span class="egg-cheek c2"></span><span class="egg-deco">✿</span><span class="egg-deco d2">♡</span><span class="egg-deco d3">★</span></div>
+        <span class="egg-tap">TAP ME!</span>
+      </button>
+      <div class="surprise-card" id="surpriseCard" hidden><div class="surprise-emoji" id="surpriseEmoji">😻</div><h3 id="surpriseTitle">You found a surprise!</h3><p id="surpriseText">A tiny bit of cat magic just for you.</p><button class="soft-btn" id="nextSurprise">Another surprise ✨</button></div>
+    </section>
+
+    <section class="settings-section section" id="settings">
+      <div class="section-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h2>CatWorld settings ⚙️</h2><p>Choose the little bits of magic you want turned on.</p></div></div>
+      <div class="settings-card">
+        <div class="setting-row"><div class="setting-icon">🌟</div><div class="setting-label"><strong>Enable all cat features</strong><small>Turn every CatWorld effect on or off.</small></div><label class="switch"><input id="allFeatures" type="checkbox" checked><span></span></label></div>
+        <div class="setting-row"><div class="setting-icon">🐾</div><div class="setting-label"><strong>Enable Paw Touch</strong><small>A tiny paw follows your pointer or finger.</small></div><label class="switch"><input id="pawToggle" type="checkbox" checked><span></span></label></div>
+        <div class="setting-row"><div class="setting-icon">🔊</div><div class="setting-label"><strong>Enable Cat Meow</strong><small>Play a meow when you press the meow buttons.</small></div><label class="switch"><input id="meowToggle" type="checkbox" checked><span></span></label></div>
+        <div class="setting-row"><div class="setting-icon">✨</div><div class="setting-label"><strong>Enable sparkles</strong><small>Little sparkles appear around the page.</small></div><label class="switch"><input id="sparkleToggle" type="checkbox" checked><span></span></label></div>
+        <div class="setting-row"><div class="setting-icon">💗</div><div class="setting-label"><strong>Enable heart pops</strong><small>Tap anywhere to pop a tiny heart.</small></div><label class="switch"><input id="heartToggle" type="checkbox" checked><span></span></label></div>
+        <div class="setting-row"><div class="setting-icon">🥚</div><div class="setting-label"><strong>Enable Easter surprises</strong><small>Keep the hidden egg and surprise cards active.</small></div><label class="switch"><input id="eggToggle" type="checkbox" checked><span></span></label></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="brand">🐱 Cat<span>World</span></div><p>Made with paws, love and a sprinkle of magic. ♡</p><small>Cat photos are loaded from The Cat API when available.</small></footer>
+  <div class="paw-cursor" id="pawCursor" aria-hidden="true">🐾</div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
