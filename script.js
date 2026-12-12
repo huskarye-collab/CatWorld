@@ -41,19 +41,21 @@ function updateCursorVisibility(){
   paw.classList.toggle("visible",featureOn("pawToggle"));
   catHand.classList.toggle("visible",featureOn("catHandToggle"));
 }
-function moveAt(x,y){
-  if(featureOn("pawToggle"))placeCursor(paw,x,y);else paw.classList.remove("visible");
-  if(featureOn("catHandToggle"))placeCursor(catHand,x,y);else catHand.classList.remove("visible");
+function moveAt(x,y,isTouch=false){
+  // Keep the artwork above the fingertip so it remains visible while touching.
+  const visibleY=y-(isTouch?88:0);
+  if(featureOn("pawToggle"))placeCursor(paw,x,visibleY);else paw.classList.remove("visible");
+  if(featureOn("catHandToggle"))placeCursor(catHand,x,visibleY);else catHand.classList.remove("visible");
 }
-document.addEventListener("pointermove",e=>moveAt(e.clientX,e.clientY),{passive:true});
+document.addEventListener("pointermove",e=>moveAt(e.clientX,e.clientY,e.pointerType==="touch"),{passive:true});
 document.addEventListener("touchstart",e=>{
-  const t=e.touches&&e.touches[0];if(t)moveAt(t.clientX,t.clientY);
+  const t=e.touches&&e.touches[0];if(t)moveAt(t.clientX,t.clientY,true);
 },{passive:true});
 document.addEventListener("touchmove",e=>{
-  const t=e.touches&&e.touches[0];if(t)moveAt(t.clientX,t.clientY);
+  const t=e.touches&&e.touches[0];if(t)moveAt(t.clientX,t.clientY,true);
 },{passive:true});
 document.addEventListener("pointerdown",e=>{
-  moveAt(e.clientX,e.clientY);
+  moveAt(e.clientX,e.clientY,e.pointerType==="touch");
   if(featureOn("catHandToggle")){
     catHand.classList.add("tapping");
     setTimeout(()=>catHand.classList.remove("tapping"),320);
@@ -73,7 +75,7 @@ document.addEventListener("pointerdown",e=>{
     h.style.left=e.clientX+"px";h.style.top=e.clientY+"px";document.body.append(h);setTimeout(()=>h.remove(),950);
   }
 },{passive:true});
-function sparkle(){if(!$("#sparkleToggle").checked||!allEnabled)return;const el=document.createElement("span");el.className="sparkle";el.textContent=["✦","✧","♡"][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+"%";el.style.top=Math.random()*100+"%";el.style.fontSize=(10+Math.random()*12)+"px";$("#sparkles").append(el);setTimeout(()=>el.remove(),1400)}
+function sparkle(){if(!$("#sparkleToggle").checked)return;const el=document.createElement("span");el.className="sparkle";el.textContent=["✦","✧","♡"][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+"%";el.style.top=Math.random()*100+"%";el.style.fontSize=(10+Math.random()*12)+"px";$("#sparkles").append(el);setTimeout(()=>el.remove(),1400)}
 setInterval(sparkle,850);
 updateCursorVisibility();
 loadCats();
