@@ -128,3 +128,42 @@
   .paw-cursor{width:30px!important;height:30px!important;min-width:30px;min-height:30px;max-width:30px;max-height:30px}
   .cat-hand-cursor{width:40px!important;height:50px!important;min-width:40px;min-height:50px;max-width:40px;max-height:50px}
 }
+
+
+/* Remove the visible photo tile around the paw cursor. */
+.paw-cursor{
+  width:32px!important;height:32px!important;
+  min-width:32px!important;min-height:32px!important;
+  max-width:32px!important;max-height:32px!important;
+  overflow:visible!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 2px 3px #33232a55);
+}
+.paw-cursor .photo-cat-paw{
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;
+  mix-blend-mode:multiply;
+}
+.cat-hand-cursor{
+  width:38px!important;height:48px!important;
+  min-width:38px!important;min-height:48px!important;
+  max-width:38px!important;max-height:48px!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.cat-hand-cursor .photo-cat-hand{
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;
+  mix-blend-mode:multiply;
+}
+@media(max-width:700px){
+  .paw-cursor{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important}
+  .cat-hand-cursor{width:34px!important;height:42px!important;min-width:34px!important;min-height:42px!important;max-width:34px!important;max-height:42px!important}
+}
