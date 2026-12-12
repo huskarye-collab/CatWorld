@@ -46,3 +46,7 @@
 .cat-hand-cursor.tapping{animation:catHandTap .28s ease-in-out}
 @keyframes catHandTap{0%{transform:translate(-22%,-12%) rotate(28deg) scale(1)}45%{transform:translate(-22%,-2%) rotate(12deg) scale(.9)}100%{transform:translate(-22%,-12%) rotate(28deg) scale(1)}}
 @media(max-width:600px){.cat-hand-cursor{transform:translate(-22%,-12%) scale(.82) rotate(28deg)}.cat-hand-cursor.tapping{animation:catHandTapMobile .28s ease-in-out}@keyframes catHandTapMobile{0%{transform:translate(-22%,-12%) scale(.82) rotate(28deg)}45%{transform:translate(-22%,-2%) scale(.82) rotate(12deg)}100%{transform:translate(-22%,-12%) scale(.82) rotate(28deg)}}}
+
+/* Paw prints left behind when the visitor taps or clicks */
+.cat-paw-stamp{position:fixed;z-index:104;pointer-events:none;font-size:27px;line-height:1;transform:translate(-50%,-50%) rotate(-24deg);opacity:.78;filter:grayscale(.25) sepia(.18) drop-shadow(0 2px 2px #74505a33);animation:pawStampFade 1.5s ease-out forwards}
+@keyframes pawStampFade{0%{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-24deg)}18%{opacity:.78;transform:translate(-50%,-50%) scale(1) rotate(-24deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92) rotate(-24deg)}}
