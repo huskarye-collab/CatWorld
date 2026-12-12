@@ -19,3 +19,17 @@
 .cat-hand:after{content:"🐾";position:absolute;font-size:12px;left:6px;top:-3px;transform:rotate(-15deg)}
 .cat-paw-swipe{position:fixed;z-index:105;pointer-events:none;font-size:42px;transform:translate(-50%,-50%) rotate(-35deg) scale(.5);animation:catPawSwipe .58s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 5px 5px #8d557755)}
 @keyframes catPawSwipe{0%{opacity:0;transform:translate(-50%,-50%) rotate(-35deg) scale(.4)}20%{opacity:1;transform:translate(-50%,-50%) rotate(15deg) scale(1.15)}100%{opacity:0;transform:translate(-50%,-95%) rotate(45deg) scale(.8)}}
+
+
+/* Realistic glossy Easter egg redesign */
+.egg-shell.realistic-egg{width:205px;height:270px;overflow:hidden;position:relative;border:1px solid #fff8e9;border-radius:50% 50% 47% 47%/62% 62% 38% 38%;background:radial-gradient(ellipse at 31% 17%,#fffef2 0 5%,transparent 20%),radial-gradient(ellipse at 68% 78%,#b8788f 0,transparent 45%),linear-gradient(105deg,#9b526f 0%,#e7a9b8 16%,#fff0ce 34%,#f6d69b 49%,#d68da7 69%,#87445f 100%);box-shadow:inset 13px 2px 18px #fff8e8aa,inset -18px -8px 24px #71364c77,0 25px 38px #82536b55;transform:rotate(-5deg)}
+.egg-shell.realistic-egg:before{content:"";position:absolute;inset:7px 12px 8px 10px;border-radius:inherit;background:linear-gradient(100deg,transparent 0 18%,#fff8e477 30%,transparent 45% 72%,#71364c33 100%);pointer-events:none;z-index:2}
+.egg-shell.realistic-egg:after{content:"";position:absolute;left:23px;top:20px;width:34px;height:145px;border-radius:50%;background:linear-gradient(90deg,#fff9e9aa,#fff9e900);filter:blur(5px);transform:rotate(9deg);z-index:3}
+.egg-shine{position:absolute;z-index:4;left:34px;top:17px;width:24px;height:76px;border-radius:50%;background:#fff9e9a8;filter:blur(5px);transform:rotate(12deg)}
+.egg-band{position:absolute;z-index:3;left:-10%;width:120%;height:23px;border-top:2px solid #fff8dcaa;border-bottom:2px solid #fff8dc99;background:linear-gradient(90deg,#a54f75,#f7dca9,#fff4d6,#d98ba6,#a54f75);box-shadow:0 2px 5px #71364c33}
+.band-top{top:29%}.band-middle{top:54%;height:17px;background:repeating-linear-gradient(90deg,#fff0ce 0 9px,#d47d9b 9px 17px,#f5d49a 17px 25px)}.band-bottom{top:77%;height:13px}
+.egg-shell.realistic-egg .egg-deco{z-index:5;color:#fff7d8;text-shadow:0 2px 3px #82435b88;font-size:28px}
+.flower-one{top:35px;left:43px}.flower-two{top:124px;left:119px;color:#fff!important}.flower-three{top:190px;left:48px;font-size:22px!important}.egg-heart{top:91px;left:49px;color:#a34c70!important;font-size:26px!important}.egg-star{top:165px;left:143px;font-size:19px!important}.egg-dot{font-size:28px!important}.dot-one{top:65px;left:144px}.dot-two{top:213px;left:117px}
+.egg-button:hover .egg-shell.realistic-egg{transform:translateY(-7px) rotate(-1deg)}
+.egg-button.cracked .egg-shell.realistic-egg{animation:eggCrack .8s forwards}
+@media(max-width:600px){.egg-shell.realistic-egg{width:190px;height:250px}}
