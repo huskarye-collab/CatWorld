@@ -20,10 +20,33 @@ const ids=["pawToggle","catHandToggle","meowToggle","sparkleToggle","heartToggle
 function applyAll(on){allEnabled=on;ids.forEach(id=>$("#"+id).checked=on);$("#pawCursor").classList.toggle("visible",on&&$("#pawToggle").checked);$("#catHandCursor").classList.toggle("visible",on&&$("#catHandToggle").checked)}
 $("#allFeatures").addEventListener("change",e=>{applyAll(e.target.checked);notify(e.target.checked?"All cat magic enabled!":"All cat magic paused.")});
 ids.forEach(id=>$("#"+id).addEventListener("change",()=>{const every=ids.every(x=>$("#"+x).checked);$("#allFeatures").checked=every;allEnabled=every;$("#pawCursor").classList.toggle("visible",$("#pawToggle").checked&&allEnabled);$("#catHandCursor").classList.toggle("visible",$("#catHandToggle").checked&&allEnabled);if(id==="meowToggle")soundEnabled=$("#meowToggle").checked}));
-const paw=$("#pawCursor");let lastHeart=0;
-function pointerMove(e){if($("#pawToggle").checked&&allEnabled){paw.style.left=e.clientX+"px";paw.style.top=e.clientY+"px";paw.classList.add("visible")}else paw.classList.remove("visible")}
+const paw=$("#pawCursor"),catHand=$("#catHandCursor");let lastHeart=0;
+function pointerMove(e){
+  if($( "#pawToggle").checked&&allEnabled){paw.style.left=e.clientX+"px";paw.style.top=e.clientY+"px";paw.classList.add("visible")}else paw.classList.remove("visible");
+  if($("#catHandToggle").checked&&allEnabled){catHand.style.left=e.clientX+"px";catHand.style.top=e.clientY+"px";catHand.classList.add("visible")}else catHand.classList.remove("visible");
+}
 document.addEventListener("pointermove",pointerMove,{passive:true});
-document.addEventListener("pointerdown",e=>{paw.style.left=e.clientX+"px";paw.style.top=e.clientY+"px";catHand.style.left=e.clientX+"px";catHand.style.top=e.clientY+"px";if($("#catHandToggle").checked&&allEnabled){catHand.classList.add("visible","tapping");setTimeout(()=>catHand.classList.remove("tapping"),320)}if($("#pawToggle").checked&&allEnabled){paw.classList.add("visible","paw-tap");const swipe=document.createElement("span");swipe.className="cat-paw-swipe";swipe.textContent="🐾";swipe.style.left=e.clientX+"px";swipe.style.top=e.clientY+"px";document.body.append(swipe);setTimeout(()=>swipe.remove(),620);setTimeout(()=>paw.classList.remove("paw-tap"),360)}if($("#heartToggle").checked&&allEnabled&&Date.now()-lastHeart>160){lastHeart=Date.now();const h=document.createElement("span");h.className="heart-pop";h.textContent=["💗","♡","✨"][Math.floor(Math.random()*3)];h.style.left=e.clientX+"px";h.style.top=e.clientY+"px";document.body.append(h);setTimeout(()=>h.remove(),950)}});
+document.addEventListener("pointerdown",e=>{
+  paw.style.left=e.clientX+"px";paw.style.top=e.clientY+"px";
+  catHand.style.left=e.clientX+"px";catHand.style.top=e.clientY+"px";
+  if($("#catHandToggle").checked&&allEnabled){
+    catHand.classList.add("visible","tapping");
+    setTimeout(()=>catHand.classList.remove("tapping"),320);
+  }
+  if($("#pawToggle").checked&&allEnabled){
+    paw.classList.add("visible","paw-tap");
+    const stamp=document.createElement("span");
+    stamp.className="cat-paw-stamp";stamp.textContent="🐾";
+    stamp.style.left=e.clientX+"px";stamp.style.top=e.clientY+"px";
+    document.body.append(stamp);setTimeout(()=>stamp.remove(),1500);
+    setTimeout(()=>paw.classList.remove("paw-tap"),360);
+  }
+  if($("#heartToggle").checked&&allEnabled&&Date.now()-lastHeart>160){
+    lastHeart=Date.now();const h=document.createElement("span");h.className="heart-pop";
+    h.textContent=["💗","♡","✨"][Math.floor(Math.random()*3)];
+    h.style.left=e.clientX+"px";h.style.top=e.clientY+"px";document.body.append(h);setTimeout(()=>h.remove(),950);
+  }
+});
 function sparkle(){if(!$("#sparkleToggle").checked||!allEnabled)return;const el=document.createElement("span");el.className="sparkle";el.textContent=["✦","✧","♡"][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+"%";el.style.top=Math.random()*100+"%";el.style.fontSize=(10+Math.random()*12)+"px";$("#sparkles").append(el);setTimeout(()=>el.remove(),1400)}
 setInterval(sparkle,850);
 loadCats();
