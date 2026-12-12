@@ -14,3 +14,8 @@
 .egg-face,.egg-cheek{z-index:4;text-shadow:0 1px 3px #fff}
 .egg-deco{z-index:5;text-shadow:0 1px 3px white}
 @media(max-width:600px){.paw-cursor{font-size:28px}.paw-cursor .cat-hand{font-size:20px}}
+
+.cat-hand{position:relative}
+.cat-hand:after{content:"🐾";position:absolute;font-size:12px;left:6px;top:-3px;transform:rotate(-15deg)}
+.cat-paw-swipe{position:fixed;z-index:105;pointer-events:none;font-size:42px;transform:translate(-50%,-50%) rotate(-35deg) scale(.5);animation:catPawSwipe .58s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 5px 5px #8d557755)}
+@keyframes catPawSwipe{0%{opacity:0;transform:translate(-50%,-50%) rotate(-35deg) scale(.4)}20%{opacity:1;transform:translate(-50%,-50%) rotate(15deg) scale(1.15)}100%{opacity:0;transform:translate(-50%,-95%) rotate(45deg) scale(.8)}}
